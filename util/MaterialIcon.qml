@@ -7,8 +7,8 @@ Item {
     property int iconSize: 24
     property color iconColor: "white"
 
-    width: iconSize
-    height: iconSize
+    implicitWidth: iconSize
+    implicitHeight: iconSize
 
     FontLoader {
         id: materialFont
@@ -16,6 +16,7 @@ Item {
     }
 
     Text {
+        id: txt
         text: root.icon
         font.family: materialFont.name
         font.pixelSize: root.iconSize

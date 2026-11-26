@@ -1,0 +1,29 @@
+{
+    "showSeconds": false,
+
+    "borderRadius": -20,
+    "borderWidth": 1,
+    
+    "darkTheme": true,
+    "light": {
+        "accentColor": "#1468C9",
+        "backgroundColor": "#88eeeeee",
+        "textColor": "#000000",
+        "borderColor": "#aabbbbbb",
+        "wallpaper": "example.jpg"
+    },
+    "dark": {
+        "accentColor": "#1468C9",
+        "backgroundColor": "#000000",
+        "textColor": "#eeeeee",
+        "borderColor": "#111111",
+        "wallpaper": "example.png"
+    },
+    
+    "dock": {
+        "floatDistance": 0,
+        "expandToEdge": true,
+        "height": 40,
+        "side": "top"
+    }
+}

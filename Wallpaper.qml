@@ -1,7 +1,6 @@
 import Quickshell 
 import Quickshell.Io
 import QtQuick
-import "widgets"
 
 Scope {
     id: root
@@ -13,11 +12,12 @@ Scope {
         delegate: Component {
 
             PanelWindow {
+                color: "#111111"
                 required property var modelData
                 screen: modelData
                 
                 aboveWindows: false
-                exclusiveZone: -320
+                exclusionMode: ExclusionMode.Ignore
 
                 anchors {
                     bottom: true
@@ -29,7 +29,7 @@ Scope {
                 Image {
                     width: parent.width
                     height: parent.height
-                    source: "~/Downloads/Img19_(Windows_11).jpg"
+                    source: Properties.config.wallpaper
                     fillMode: Image.PreserveAspectCrop
                 }
             }

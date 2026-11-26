@@ -13,4 +13,9 @@ QtObject {
             a.a * (1 - t) + b.a * t
         ).toString()
     }
+
+    function invertHex(hex) {
+        const n = parseInt(hex.replace("#", ""), 16)
+        return "#" + (0xFFFFFF ^ n).toString(16).padStart(6, "0")
+    }
 }

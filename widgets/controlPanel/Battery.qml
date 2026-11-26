@@ -1,6 +1,6 @@
 import Quickshell
 import QtQuick
-import "../util"
+import "../../util"
 
 MaterialIcon {
     icon: {
@@ -30,7 +30,7 @@ MaterialIcon {
             property double c_opacity: 0.5
             icon: "battery_android_full"
             iconSize: parent.parent.iconSize
-            iconColor: BatteryInfo.percentage < 0.2 ? Generic.mixColors("#ff8888", "#ffffff", Math.abs(c_opacity)) : "white"
+            iconColor: BatteryInfo.isCharging ? "#ccffcc" : BatteryInfo.percentage < 0.2 ? Generic.mixColors("#ff8888", cfg.textColor, Math.abs(c_opacity)) : cfg.textColor
 
             NumberAnimation on c_opacity {
                 loops: Animation.Infinite
@@ -41,34 +41,20 @@ MaterialIcon {
             }
         }
     }
-
-    // MaterialIcon {
-    //     icon: "battery_android_0"
-    //     // icon: {
-    //     //     if (!BatteryInfo.available)
-    //     //         return "battery_android_question";
-    //     //     if (BatteryInfo.isCharging)
-    //     //         return "battery_android_bolt";
-    //     //     if (BatteryInfo.isFull)
-    //     //         return "battery_android_full";
-    //     //     var icons = ["0", "1", "2", "3", "4", "5", "6", "full"];
-    //     //     return "battery_android_" + icons[Math.floor(BatteryInfo.percentage * 7)];
-    //     // }
-    //     iconSize: parent.iconSize
-    // }
-
+    
     Text {
         text: Math.round(BatteryInfo.percentage * 100)
-        font.pixelSize: 10
-        font.weight: 500
+        font.pixelSize: parent.iconSize / 8 * 3 - 1
+        font.weight: 1000
         anchors.centerIn: parent
+        color: cfg.backgroundColor
         transform: Translate {
             x: {
                 if (BatteryInfo.isCharging && BatteryInfo.percentage < 0.7) { return -3.5 }
                 if (BatteryInfo.isCharging && BatteryInfo.percentage < 0.85) { return -2 }
-                return -1
+                return -1.5
             }
-            y: 0.5
+            y: 0.75
         }
     }
 

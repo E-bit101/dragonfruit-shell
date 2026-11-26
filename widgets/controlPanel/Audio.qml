@@ -1,7 +1,7 @@
 import Quickshell
 import QtQuick
 import Quickshell.Services.Pipewire
-import "../util"
+import "../../util"
 
 MaterialIcon {
     PwObjectTracker {
@@ -13,4 +13,6 @@ MaterialIcon {
         var icons = ["volume_off", "volume_mute", "volume_down", "volume_up", "brand_awareness"]
         return icons[Math.min(Math.ceil(Pipewire.defaultAudioSink.audio.volume * 3), 4)]
     }
+
+    iconColor: cfg.textColor
 }
